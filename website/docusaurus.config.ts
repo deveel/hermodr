@@ -77,13 +77,16 @@ const config: Config = {
           path: '../docs',
           sidebarPath: './sidebars.ts',
           editUrl: 'https://github.com/deveel/hermodr/edit/main/docs/',
-          lastVersion: 'v1.5.2',
+          lastVersion: 'v1.5.3',
           versions: {
             current: {
               label: 'Next',
             },
+            'v1.5.3': {
+              label: 'v1.5.3 (latest)',
+            },
             'v1.5.2': {
-              label: 'v1.5.2 (latest)',
+              label: 'v1.5.2',
             },
             'v1.5.1': {
               label: 'v1.5.1',

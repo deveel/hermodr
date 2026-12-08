@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## v1.5.3 - gRPC Publisher Channel
+
 ### 🚀 Features
 
 - **New `Hermodr.Publisher.Grpc` package** — a gRPC-based publish channel
