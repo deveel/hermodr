@@ -20,7 +20,68 @@ jobs:
   publish:
     name: Publish Packages
     needs: build
-    uses: ./.github/workflows/publish-packages.yml
-    with:
-      push-to-nuget-org: true
-    secrets: inherit
+    runs-on: ubuntu-latest
+    # The release environment carries the NUGET_USER secret used by the
+    # NuGet.org Trusted Publishing (OIDC) exchange below.
+    environment: release
+    permissions:
+      contents: read
+      packages: write
+      # Required — without id-token: write the NuGet/login OIDC exchange
+      # fails with 403.
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup GitVersion
+        uses: gittools/actions/gitversion/setup@v4.5.0
+        with:
+          versionSpec: '6.x'
+
+      - name: Determine Version
+        id: gitversion
+        uses: gittools/actions/gitversion/execute@v4.5.0
+
+      - name: Setup .NET 10.0
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: >
+          dotnet build -c Release
+          /p:Version=${{ env.GitVersion_SemVer }}
+          /p:AssemblyVersion=${{ env.GitVersion_AssemblySemVer }}
+          /p:FileVersion=${{ env.GitVersion_AssemblySemFileVer }}
+
+      - name: Pack
+        run: >
+          dotnet pack -c Release --no-build --include-symbols --include-source
+          --output ./nuget
+          -p:PackageVersion=${{ env.GitVersion_SemVer }}
+
+      - name: Push to GitHub Packages
+        run: >
+          dotnet nuget push ./nuget/*.nupkg
+          --source "https://nuget.pkg.github.com/deveel/index.json"
+          --api-key ${{ secrets.GITHUB_TOKEN }}
+          --skip-duplicate
+
+      # NuGet.org Trusted Publishing: exchange the workflow's OIDC token for a
+      # short-lived API key. This must stay in this (top-level) workflow file —
+      # nuget.org policy matching does not support reusable workflows.
+      - name: NuGet login (OIDC)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push to NuGet.org
+        run: >
+          dotnet nuget push ./nuget/*.nupkg
+          --source https://api.nuget.org/v3/index.json
+          --api-key ${{ steps.login.outputs.NUGET_API_KEY }}
+          --skip-duplicate

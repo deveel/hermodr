@@ -76,6 +76,11 @@
     captured, so `IHttpClientFactory` handler rotation never took effect. DNS
     refresh should be configured via `SocketsHttpHandler.PooledConnectionLifetime`
     (see the channel documentation).
+- **NuGet.org publishing migrated to Trusted Publishing (OIDC)**: the release
+  workflow now exchanges a short-lived GitHub Actions OIDC token for a
+  one-hour NuGet API key instead of using a long-lived `NUGET_API_KEY`
+  secret — no secrets to rotate or expire. (The migration was forced by the
+  v1.5.3 release build: the previous API key had expired.)
 
 ### 📖 Documentation
 
