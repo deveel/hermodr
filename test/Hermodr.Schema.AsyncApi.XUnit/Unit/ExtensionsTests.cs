@@ -206,7 +206,7 @@ namespace Hermodr {
             var json = schema.ToJsonSchema();
 
             Assert.Null(json.Properties["price"].Minimum);
-            Assert.Equal((decimal)9999.99, json.Properties["price"].Maximum);
+            Assert.Equal(9999.99m, json.Properties["price"].Maximum);
         }
 
         [Fact]

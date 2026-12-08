@@ -95,6 +95,12 @@
   propagation, non-OK status → `GrpcTransportException` mapping with the gRPC
   status code preserved, deadline enforcement, fan-out to multiple endpoints,
   and dead-letter engagement on server failures.
+- **AsyncAPI range-constraint test made version-robust**: the test compared
+  the schema `maximum` against `(decimal)9999.99` — a *compile-time* fold of a
+  `double` literal whose value depends on the compiler version, and drifted
+  out of sync with the runtime's shortest-round-trip `double`→`decimal`
+  conversion on the latest .NET servicing releases. It now asserts against the
+  true decimal literal `9999.99m`.
 
 ## v1.5.2 - HTTP Publisher Channel
 
