@@ -54,14 +54,18 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftExtensionsVersion)" Condition="'$(HermodrSkipFrameworkExtensions)' != 'true'" />
     <PackageReference Include="Microsoft.Extensions.Configuration" Version="$(MicrosoftExtensionsVersion)" Condition="'$(HermodrSkipFrameworkExtensions)' != 'true'" />
     <!--
-      Security override: forces SQLitePCLRaw.lib.e_sqlite3 to 2.1.12 (bundles
-      SQLite >= 3.50.2, fixing CVE-2025-6965 / GHSA-2m69-gcr7-jv3q) for the test
-      projects that pull in Microsoft.EntityFrameworkCore.Sqlite transitively
-      via SQLitePCLRaw.bundle_e_sqlite3 2.1.11. NuGet's nearest-wins rule
-      overrides the transitive pin. Remove once EF Sqlite ships a bundle that
-      references >= 2.1.12.
+      Security override: forces SQLitePCLRaw.lib.e_sqlite3 to 2.1.13 (bundles
+      SQLite >= 3.50.4, fixing CVE-2025-6965 / GHSA-2m69-gcr7-jv3q) for the test
+      projects that pull in Microsoft.EntityFrameworkCore.Sqlite transitively.
+      EF Sqlite 8.0.34 / 9.0.23 / 10.0.15 (resolved by the floating "8.*" /
+      "9.*" / "10.*" test references) ship SQLitePCLRaw.bundle_e_sqlite3 2.1.13,
+      so the pin must stay >= the highest bundle version required by any test
+      project (a lower pin is an NU1605 downgrade error). NuGet's nearest-wins
+      rule overrides the transitive references of the older pinned EF versions.
+      Remove once every EF Sqlite reference pins a version whose bundle
+      references >= 2.1.13.
     -->
-    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.12" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.13" />
   </ItemGroup>
 
   <!-- MTP properties for test projects -->
