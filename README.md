@@ -72,7 +72,7 @@ Hermodr does not try to compete with other messaging frameworks in the .NET ecos
 | Middleware / extensibility pipeline | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Testing utilities | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-Capabilities evolve quickly across all projects, so validate details against each framework's current documentation. See [Frameworks Comparison](docs/frameworks-comparison.md) for a detailed walkthrough and selection guidance.
+Capabilities evolve quickly across all projects, so validate details against each framework's current documentation. See [Frameworks Comparison](docs/content/frameworks-comparison.md) for a detailed walkthrough and selection guidance.
 
 ## CloudEvents Standard
 
@@ -177,16 +177,17 @@ Every package requires the **Microsoft Dependency Injection** infrastructure (`M
 
 The full documentation is published at **[hermodr.deveel.org](https://hermodr.deveel.org)** — including installation guides, concept references, channel adapters, schema export, and testing utilities.
 
-The source of the documentation is also available in the [`docs/`](docs/README.md) folder of this repository
+Browse the [documentation source](docs/content/README.md) or [build the site locally](docs/README.md).
+
 | Section | Description |
 |---------|-------------|
-| [Getting Started](https://hermodr.deveel.org/getting-started/installation) | Installation and quick-start guide |
-| [Core Concepts](https://hermodr.deveel.org/concepts/) | Publisher, channels, and event annotations |
-| [Publisher Channels](https://hermodr.deveel.org/publishers/) | Azure Service Bus, RabbitMQ, MassTransit, Webhook, Outbox, and Dead-Letter Replay |
-| [Event Subscriptions](https://hermodr.deveel.org/subscriptions/) | Event dispatcher, filters, routing, and custom resolvers |
-| [Event Schema](https://hermodr.deveel.org/schema/) | Schema definition, export (JSON / YAML / AsyncAPI), and validation |
-| [Testing](https://hermodr.deveel.org/testing/) | Unit-testing event publishing |
-| [Audit Trail](https://hermodr.deveel.org/audit-trail/) | Append-only event recording for compliance and debugging |
+| [Getting Started](https://hermodr.deveel.org/docs/getting-started/installation) | Installation and quick-start guide |
+| [Core Concepts](https://hermodr.deveel.org/docs/concepts/) | Publisher, channels, and event annotations |
+| [Publisher Channels](https://hermodr.deveel.org/docs/publishers/) | Azure Service Bus, RabbitMQ, MassTransit, Webhook, Outbox, and Dead-Letter Replay |
+| [Event Subscriptions](https://hermodr.deveel.org/docs/subscriptions/) | Event dispatcher, filters, routing, and custom resolvers |
+| [Event Schema](https://hermodr.deveel.org/docs/schema/) | Schema definition, export (JSON / YAML / AsyncAPI), and validation |
+| [Testing](https://hermodr.deveel.org/docs/testing/) | Unit-testing event publishing |
+| [Audit Trail](https://hermodr.deveel.org/docs/publishers/reliability/audit-trail/) | Append-only event recording for compliance and debugging |
 
 ## Future Work
 
@@ -278,7 +279,7 @@ Thanks go to all the people who have contributed to this project!
 
 ## Contributing
 
-We welcome bug reports, feature requests, and pull requests. Please read the [Contributing Guidelines](docs/contributing.md) before submitting.
+We welcome bug reports, feature requests, and pull requests. Please read the [Contributing Guidelines](docs/content/contributing.md) before submitting.
 
 ## License
 

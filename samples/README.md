@@ -9,7 +9,7 @@ Each sample is self-contained: it has its own project file, configuration, and (
 
 | Sample | Transport | Description |
 |--------|-----------|-------------|
-| [aspnet-publisher/OrderService.SimplePublisher](aspnet-publisher/OrderService.SimplePublisher/README.md) | RabbitMQ | ASP.NET Core Minimal API microservice that publishes Order lifecycle events to a RabbitMQ exchange |
+| [aspnet-publisher/OrderService.SimplePublisher](https://github.com/deveel/hermodr/blob/v1.2.1-preview1/samples/aspnet-publisher/OrderService.SimplePublisher/README.md) | RabbitMQ | ASP.NET Core Minimal API microservice that publishes Order lifecycle events to a RabbitMQ exchange |
 | [outbox-inapp/OrderService.InAppOutbox](outbox-inapp/OrderService.InAppOutbox/README.md) | RabbitMQ | Single-process transactional outbox with EF Core SQLite storage and an in-process relay |
 | [outbox-inapp/OrderService.InAppOutboxScheduling](outbox-inapp/OrderService.InAppOutboxScheduling/README.md) | RabbitMQ | In-process transactional outbox that records events immediately and delays only broker delivery until a scheduled UTC time |
 | [outbox-relay](outbox-relay/README.md) | MassTransit / RabbitMQ | Split transactional outbox with a separate relay worker consuming the shared SQLite outbox |
@@ -22,7 +22,8 @@ Each sample is self-contained: it has its own project file, configuration, and (
 
 ## aspnet-publisher / OrderService.SimplePublisher
 
-**Path:** `aspnet-publisher/OrderService.SimplePublisher/`  
+**Archived source:** [`OrderService.SimplePublisher`](https://github.com/deveel/hermodr/tree/v1.2.1-preview1/samples/aspnet-publisher/OrderService.SimplePublisher) (uses the former `Deveel.Events` name)
+
 **Framework:** ASP.NET Core 9 Minimal API  
 **Transport:** RabbitMQ (`Hermodr.Publisher.RabbitMq`)
 
@@ -42,7 +43,8 @@ Every state transition — creation, confirmation, shipping, delivery, cancellat
 ### Quick start
 
 ```bash
-cd aspnet-publisher/OrderService
+git clone --branch v1.2.1-preview1 --depth 1 https://github.com/deveel/hermodr.git hermodr-sample
+cd hermodr-sample/samples/aspnet-publisher/OrderService.SimplePublisher
 
 # 1. Start RabbitMQ
 docker compose up -d
@@ -59,7 +61,7 @@ curl -s -X POST http://localhost:5000/orders \
   }' | jq
 ```
 
-See the [sample README](aspnet-publisher/OrderService.SimplePublisher/README.md) for the full walkthrough.
+See the [sample README](https://github.com/deveel/hermodr/blob/v1.2.1-preview1/samples/aspnet-publisher/OrderService.SimplePublisher/README.md) for the full walkthrough.
 
 ---
 
@@ -112,4 +114,4 @@ See the [sample README](deadletter-relay/README.md) for the full walkthrough.
    - An `appsettings.json` with sensible defaults
    - A `docker-compose.yml` if external infrastructure is required
    - A `README.md` following the same structure as the existing samples
-3. Register the new sample in the table above and in [`docs/samples/README.md`](../docs/samples/README.md).
+3. Register the new sample in the table above and in [`docs/content/samples/README.md`](../docs/content/samples/README.md).

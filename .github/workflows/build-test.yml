@@ -19,9 +19,13 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        dotnet-version: ['8.0.x', '9.0.x', '10.0.x']
+        dotnet-version: ['8.0', '9.0', '10.0']
 
     runs-on: ${{ matrix.os }}
+    env:
+      DOTNET_TFM: net${{ matrix.dotnet-version }}
+      # Older SDKs must also restrict restore to the supported framework.
+      FRAMEWORK_ARG: ${{ matrix.dotnet-version != '10.0' && format('-p:TargetFrameworks=net{0}', matrix.dotnet-version) || '' }}
 
     steps:
       - name: Checkout
@@ -29,24 +33,14 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Derive Target Framework (Ubuntu)
-        if: startsWith(matrix.os, 'ubuntu')
-        run: |
-          VERSION=$(echo "${{ matrix.dotnet-version }}" | sed 's/[^0-9.]*//g')
-          VERSION=$(echo "${VERSION}" | sed 's/\.$//')
-          echo "DOTNET_TFM=net${VERSION}" >> $GITHUB_ENV
-
-      - name: Derive Target Framework (Windows)
-        if: startsWith(matrix.os, 'windows')
-        shell: pwsh
-        run: |
-          $VERSION = "${{ matrix.dotnet-version }}".Substring(0, "${{ matrix.dotnet-version }}".LastIndexOf('.'))
-          "DOTNET_TFM=net$VERSION" | Out-File -FilePath $env:GITHUB_ENV -Append
-
-      - name: Setup .NET ${{ matrix.dotnet-version }}
-        uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: ${{ matrix.dotnet-version }}
+          dotnet-version: ${{ matrix.dotnet-version }}.x
+
+      - name: Select the matrix SDK on runners with multiple SDKs
+        run: |
+          dotnet new globaljson --sdk-version ${{ matrix.dotnet-version }}.100 --roll-forward latestFeature
+          dotnet --version
 
       - name: Exclude net10.0-only projects on non-net10.0 matrix legs
         if: env.DOTNET_TFM != 'net10.0'
@@ -58,27 +52,27 @@ jobs:
             test/Hermodr.AsyncApi.Exporter.Tool.XUnit/Hermodr.AsyncApi.Exporter.Tool.XUnit.csproj
 
       - name: Restore dependencies
-        run: dotnet restore
+        run: dotnet restore ${{ env.FRAMEWORK_ARG }}
 
       - name: Build (framework-restricted)
         if: inputs.restrict-build-to-tfm
-        run: dotnet build -c Release --no-restore --framework ${{ env.DOTNET_TFM }} ${{ startsWith(matrix.os, 'windows') && '-m:1 --disable-build-servers' || '' }}
+        run: dotnet build -c Release --no-restore ${{ env.FRAMEWORK_ARG }} --framework ${{ env.DOTNET_TFM }} ${{ startsWith(matrix.os, 'windows') && '-m:1 --disable-build-servers' || '' }}
 
       - name: Build
         if: ${{ !inputs.restrict-build-to-tfm }}
-        run: dotnet build -c Release --no-restore ${{ startsWith(matrix.os, 'windows') && '-m:1 --disable-build-servers' || '' }}
+        run: dotnet build -c Release --no-restore ${{ env.FRAMEWORK_ARG }} ${{ startsWith(matrix.os, 'windows') && '-m:1 --disable-build-servers' || '' }}
 
       - name: Test (Ubuntu)
         if: startsWith(matrix.os, 'ubuntu')
         run: >
-          dotnet test -c Release --no-build --verbosity normal
+          dotnet test -c Release --no-build ${{ env.FRAMEWORK_ARG }} --verbosity normal
           --framework ${{ env.DOTNET_TFM }}
           ${{ inputs.collect-coverage && '-- --coverage --coverage-output-format cobertura' || '' }}
 
       - name: Test (Windows)
         if: startsWith(matrix.os, 'windows')
         run: >
-          dotnet test -c Release --no-build --verbosity normal
+          dotnet test -c Release --no-build ${{ env.FRAMEWORK_ARG }} --verbosity normal
           --framework ${{ env.DOTNET_TFM }}
           -- --filter-not-trait "DisableCICD=Windows"
           ${{ inputs.collect-coverage && '--coverage --coverage-output-format cobertura' || '' }}

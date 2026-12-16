@@ -1,11 +1,13 @@
 <Project>
+  <Import Project="../Directory.Build.props" />
+
   <PropertyGroup>
     <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>Hermodr</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <DefaultDocumentationFolder>$(SolutionDir)docs/api/$(MSBuildProjectName)</DefaultDocumentationFolder>
+    <DefaultDocumentationFolder>$(SolutionDir)docs/content/api/$(MSBuildProjectName)</DefaultDocumentationFolder>
     <DefaultDocumentationFileNameFactory>NameAndMd5Mix</DefaultDocumentationFileNameFactory>
   </PropertyGroup>
 
@@ -29,11 +31,6 @@
   <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All" Condition="$(TargetFramework) == 'net8.0'" />
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.203" PrivateAssets="All" Condition="$(TargetFramework) != 'net8.0'" />
-  </ItemGroup>
 
   <ItemGroup>
     <None Include="..\..\hermodr-logo.png">

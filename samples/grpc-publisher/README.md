@@ -84,4 +84,4 @@ The publisher channel is configured from `OrderService.Publisher/appsettings.jso
 }
 ```
 
-Each endpoint entry supports `Address`, `HttpClientName`, `SenderName`, `Deadline`, and `Headers` — see the [gRPC Channel documentation](https://hermodr.deveel.com/docs/publishers/grpc) for the full configuration reference, including TLS, mTLS, and `CallCredentials` through the standard `GrpcChannel` tooling.
+Each endpoint entry supports `Address`, `HttpClientName`, `SenderName`, `Deadline`, and `Headers` — see the [gRPC Channel documentation](https://hermodr.deveel.org/docs/publishers/grpc) for the full configuration reference, including TLS, mTLS, and `CallCredentials` through the standard `GrpcChannel` tooling.
