@@ -39,6 +39,10 @@ The output directory is relative to the project root. Keep automatic dependency
 installation enabled. The lockfile and `.node-version` are in this directory.
 If build watch paths are restricted, include `docs/*` from the repository root.
 
+The repository's `website` symlink points to `docs` for Pages deployments
+that still use the old root. Make changes in `docs/`. Remove the symlink
+only after both production and preview builds use `docs` directly.
+
 ## Versioned documentation
 
 Run `npm run docusaurus docs:version vX.Y.Z` from this directory for a new
