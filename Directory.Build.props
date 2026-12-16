@@ -1,0 +1,22 @@
+<Project>
+  <PropertyGroup>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
+
+  <!-- Source Link ships with the SDK. Check the build SDK independently of
+       the target framework (GHSA-23fw-v26w-5fgq). -->
+  <Target Name="CheckSourceLinkSdk" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <_SourceLinkMinimum Condition="$(NETCoreSdkVersion.StartsWith('8.0.'))">8.0.424</_SourceLinkMinimum>
+      <_SourceLinkMinimum Condition="$(NETCoreSdkVersion.StartsWith('9.0.'))">9.0.317</_SourceLinkMinimum>
+      <_SourceLinkMinimum Condition="$(NETCoreSdkVersion.StartsWith('10.0.'))">10.0.303</_SourceLinkMinimum>
+      <!-- The 1xx SDK feature bands have separate servicing releases. -->
+      <_SourceLinkMinimum Condition="$(NETCoreSdkVersion.StartsWith('8.0.1'))">8.0.130</_SourceLinkMinimum>
+      <_SourceLinkMinimum Condition="$(NETCoreSdkVersion.StartsWith('9.0.1'))">9.0.120</_SourceLinkMinimum>
+      <_SourceLinkMinimum Condition="$(NETCoreSdkVersion.StartsWith('10.0.1'))">10.0.111</_SourceLinkMinimum>
+    </PropertyGroup>
+    <Error Condition="'$(_SourceLinkMinimum)' != '' and $([MSBuild]::VersionLessThan('$(NETCoreSdkVersion)', '$(_SourceLinkMinimum)'))"
+           Text="SDK $(NETCoreSdkVersion) includes vulnerable Source Link tooling. Update this SDK line to $(_SourceLinkMinimum) or a later serviced release (GHSA-23fw-v26w-5fgq)." />
+  </Target>
+</Project>

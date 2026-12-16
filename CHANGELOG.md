@@ -165,7 +165,7 @@
 
 ### 📖 Documentation
 
-- New docs page: [HTTP Channel](docs/publishers/http.md), package listing in
+- New docs page: [HTTP Channel](docs/content/publishers/http.md), package listing in
   `packages.md`, and Docusaurus version snapshot `v1.5.2`.
 
 **Full Changelog**: https://github.com/deveel/hermodr/compare/v1.5.1...v1.5.2
@@ -212,7 +212,7 @@
 
 ### 📖 Documentation
 
-- New docs page: [Dapr Publisher Channel](docs/publishers/dapr.md), package
+- New docs page: [Dapr Publisher Channel](docs/content/publishers/dapr.md), package
   listing in `packages.md`, and Docusaurus version snapshot `v1.5.1`.
 
 **Full Changelog**: https://github.com/deveel/hermodr/compare/v1.5.0...v1.5.1
@@ -310,9 +310,9 @@
 
 ### 📖 Documentation
 
-- New docs pages: [Export as OpenAPI 3.1](docs/schema/export/openapi.md),
-  [CLI Export Tool](docs/schema/export/cli-tool.md), and updated
-  [Export Formats Overview](docs/schema/export/README.md).
+- New docs pages: [Export as OpenAPI 3.1](docs/content/schema/export/openapi.md),
+  [CLI Export Tool](docs/content/schema/export/cli-tool.md), and updated
+  [Export Formats Overview](docs/content/schema/export/README.md).
 - New Docusaurus version snapshot `v1.4.0` (latest); removed the unreleased
   `v1.3.0` snapshot.
 

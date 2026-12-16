@@ -1,4 +1,5 @@
 <Project>
+  <Import Project="../Directory.Build.props" />
 
   <!-- ============================================================
        Defaults applied to ALL projects under test/

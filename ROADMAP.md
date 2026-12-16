@@ -272,7 +272,7 @@ The table below maps each roadmap item to the release milestone in which it is p
 
 ### 12. CloudEvents HTTP Binding Compliance for the Webhook Publisher
 
-> ✅ **Delivered in v1.5.0.** See [Webhook Channel](publishers/webhook.md) for usage.
+> ✅ **Delivered in v1.5.0.** See [Webhook Channel](docs/content/publishers/webhook.md) for usage.
 
 > *Bring the existing Webhook publisher into full CloudEvents HTTP binding specification compliance — structured and binary content modes, correct `Content-Type` and `ce-*` headers — without changing its delivery semantics.*
 
@@ -294,7 +294,7 @@ The table below maps each roadmap item to the release milestone in which it is p
 
 ### 13. HTTP Publisher Channel (CloudEvents HTTP Binding) ✅
 
-> ✅ **Delivered in v1.5.2.** See [HTTP Channel](publishers/http.md) for usage.
+> ✅ **Delivered in v1.5.2.** See [HTTP Channel](docs/content/publishers/http.md) for usage.
 
 > *A lightweight channel for publishing CloudEvents directly to known HTTP endpoints using the CloudEvents structured or binary content modes — with no subscriber registry, no signing, and no delivery-tracking overhead.*
 
@@ -319,14 +319,14 @@ The table below maps each roadmap item to the release milestone in which it is p
 
 ### 14. gRPC Publisher Channel
 
-> ✅ **Runtime channel delivered in v1.5.3.** See [gRPC Channel](publishers/grpc.md) for usage. The `.proto` generator for `[Event]`-annotated types (which produces both the `.proto` contract and a generated `IGrpcEventSender` automatically) is planned for **v1.6.0** (Code Generation milestone, items 20–22).
+> ✅ **Runtime channel delivered in v1.5.3.** See [gRPC Channel](docs/content/publishers/grpc.md) for usage. The `.proto` generator for `[Event]`-annotated types (which produces both the `.proto` contract and a generated `IGrpcEventSender` automatically) is planned for **v1.6.0** (Code Generation milestone, items 20–22).
 
 > *Stream CloudEvents over gRPC for low-latency, bidirectional service-to-service delivery.*
 
 **The problem today:** High-throughput or latency-sensitive services that already use gRPC for their inter-service communication have no CloudEvents-native gRPC publishing channel and must mix transport styles.
 
 **What we will build:** A `Hermodr.Publisher.Grpc` package providing a gRPC-based publisher channel:
-- A Protobuf service definition aligned with the [CloudEvents gRPC protocol binding](https://github.com/cloudevents/spec/blob/main/cloudevents/bindings/grpc-protocol-binding.md), using the `cloudevents.v1.CloudEvent` Protobuf message type.
+- A gRPC service definition using the [CloudEvents Protobuf event format](https://github.com/cloudevents/spec/blob/main/cloudevents/formats/protobuf-format.md).
 - Unary RPC publish for single events and client-streaming RPC for batched or high-throughput scenarios.
 - TLS, mTLS, and `CallCredentials`-based authentication through the standard `GrpcChannel` configuration.
 - Full integration with the middleware pipeline (item 2) and the dead-letter channel (item 3).
@@ -385,7 +385,7 @@ The table below maps each roadmap item to the release milestone in which it is p
 
 ### 44. Dapr Publisher Channel (Pub/Sub Building Block) ✅
 
-> ✅ **Delivered in v1.5.1.** See [Dapr Channel](publishers/dapr.md) for usage.
+> ✅ **Delivered in v1.5.1.** See [Dapr Channel](docs/content/publishers/dapr.md) for usage.
 
 > *Publish CloudEvents through the Dapr pub/sub building block, abstracting the underlying broker behind Dapr's resource model.*
 
@@ -980,7 +980,7 @@ Each adapter package:
 **The problem today:** Teams running on Google Cloud have no first-party Hermodr adapter for Pub/Sub and must publish events outside the framework, bypassing the middleware, schema validation, and dead-letter pipeline.
 
 **What we will build:** A `Hermodr.Publisher.GooglePubSub` package wrapping the Google Cloud Pub/Sub client library (`Google.Cloud.PubSub.V1`):
-- CloudEvents attributes mapped to Pub/Sub message attributes following the [CloudEvents Pub/Sub protocol binding](https://github.com/cloudevents/spec/blob/main/cloudevents/bindings/pubsub-protocol-binding.md).
+- CloudEvents attributes mapped to [Pub/Sub message attributes](https://docs.cloud.google.com/pubsub/docs/reference/rest/v1/PubsubMessage).
 - Ordering key support: a configurable selector maps a CloudEvents attribute (e.g., `subject` or a custom extension) to the Pub/Sub ordering key, enabling per-entity ordered delivery to subscribers with ordering enabled.
 - Batching via the `PublisherClient` flow control settings, surfaced as framework channel options.
 - Application Default Credentials (ADC) and Workload Identity support through the standard Google Auth library credential resolution chain.

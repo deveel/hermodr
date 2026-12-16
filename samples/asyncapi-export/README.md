@@ -50,5 +50,5 @@ hermodr-asyncapi \
 }
 ```
 
-See [docs/schema/export/cli-tool.md](../../docs/schema/export/cli-tool.md) for
+See [docs/content/schema/export/cli-tool.md](../../docs/content/schema/export/cli-tool.md) for
 the full CLI reference.

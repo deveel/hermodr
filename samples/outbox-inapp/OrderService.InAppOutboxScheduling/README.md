@@ -159,5 +159,5 @@ That makes the feature useful for:
 
 ## Related documentation
 
-- [Transactional Outbox Channel](../../../docs/publishers/outbox.md)
-- [Sample docs page](../../../docs/samples/outbox-inapp-scheduled-delivery.md)
+- [Transactional Outbox Channel](../../../docs/content/publishers/reliability/outbox/README.md)
+- [Sample docs page](../../../docs/content/samples/outbox-inapp-scheduled-delivery.md)
