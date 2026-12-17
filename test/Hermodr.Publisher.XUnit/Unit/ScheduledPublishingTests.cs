@@ -4,24 +4,24 @@
 using CloudNative.CloudEvents;
 
 using Microsoft.Extensions.DependencyInjection;
+
 namespace Hermodr;
 
 [Trait("Category", "Unit")]
 [Trait("Feature", "Scheduling")]
 public static class ScheduledPublishingTests
 {
-    private static readonly DateTimeOffset FixedNow = new(2026, 01, 15, 12, 00, 00, TimeSpan.Zero);
+    private static readonly DateTimeOffset FixedNow = DateTimeOffset.UtcNow;
 
-    [Fact]
-    public static async Task NonSchedulingChannel_IsNotDelayedByPublisher()
+    // A publisher that waits for the scheduled time will hit the test timeout.
+    [Fact(Timeout = 10_000)]
+    public static async Task Should_PublishWithoutWaiting_When_ChannelDoesNotSupportScheduling()
     {
-        var now = FixedNow;
-        MutableSystemTime.UtcNowValue = now;
-
+        // Arrange
         var services = new ServiceCollection();
-        services.AddEventPublisher().UseSystemTime<MutableSystemTime>().AddChannel<NonSchedulingTestChannel>();
+        services.AddEventPublisher().UseSystemTime<FixedSystemTime>().AddChannel<NonSchedulingTestChannel>();
 
-        var provider = services.BuildServiceProvider();
+        using var provider = services.BuildServiceProvider();
         var publisher = provider.GetRequiredService<EventPublisher>();
         var channel = provider.GetRequiredService<NonSchedulingTestChannel>();
 
@@ -32,32 +32,26 @@ public static class ScheduledPublishingTests
             Id = Guid.NewGuid().ToString("N"),
         };
 
-        var scheduledDelay = TimeSpan.FromMilliseconds(120);
         var options = new TestPublishOptions
         {
-            ScheduleDeliveryAt = now + scheduledDelay,
+            ScheduleDeliveryAt = FixedNow.AddHours(1),
         };
 
-        var sw = System.Diagnostics.Stopwatch.StartNew();
+        // Act
         await publisher.PublishEventAsync(@event, options, TestContext.Current.CancellationToken);
-        sw.Stop();
 
+        // Assert
         Assert.Equal(1, channel.PublishCount);
-        // Must complete well before the scheduled delay (proves no waiting)
-        Assert.True(sw.Elapsed < scheduledDelay - TimeSpan.FromMilliseconds(20),
-            $"Publisher took {sw.Elapsed.TotalMilliseconds}ms (expected < {scheduledDelay.TotalMilliseconds - 20}ms)");
     }
 
-    [Fact]
-    public static async Task SchedulingCapableChannel_ReceivesSchedulingOptions()
+    [Fact(Timeout = 10_000)]
+    public static async Task Should_ForwardScheduleWithoutWaiting_When_ChannelSupportsScheduling()
     {
-        var now = FixedNow;
-        MutableSystemTime.UtcNowValue = now;
-
+        // Arrange
         var services = new ServiceCollection();
-        services.AddEventPublisher().UseSystemTime<MutableSystemTime>().AddChannel<NativeSchedulingTestChannel>();
+        services.AddEventPublisher().UseSystemTime<FixedSystemTime>().AddChannel<NativeSchedulingTestChannel>();
 
-        var provider = services.BuildServiceProvider();
+        using var provider = services.BuildServiceProvider();
         var publisher = provider.GetRequiredService<EventPublisher>();
         var channel = provider.GetRequiredService<NativeSchedulingTestChannel>();
 
@@ -68,21 +62,18 @@ public static class ScheduledPublishingTests
             Id = Guid.NewGuid().ToString("N"),
         };
 
-        var scheduledAt = now.AddSeconds(10);
+        var scheduledAt = FixedNow.AddHours(1);
         var options = new TestPublishOptions
         {
             ScheduleDeliveryAt = scheduledAt,
         };
 
-        var sw = System.Diagnostics.Stopwatch.StartNew();
+        // Act
         await publisher.PublishEventAsync(@event, options, TestContext.Current.CancellationToken);
-        sw.Stop();
 
+        // Assert
         Assert.Equal(1, channel.PublishCount);
         Assert.Equal(scheduledAt, channel.LastScheduleDeliveryAt);
-        // 10s scheduled delay; any reasonable in-memory publish is << 1s
-        Assert.True(sw.Elapsed < TimeSpan.FromSeconds(1),
-            $"Publisher took {sw.Elapsed.TotalMilliseconds}ms (expected < 1000ms)");
     }
 
     private sealed class TestPublishOptions : EventPublishOptions
@@ -124,12 +115,8 @@ public static class ScheduledPublishingTests
         }
     }
 
-    private sealed class MutableSystemTime : IEventSystemTime
+    private sealed class FixedSystemTime : IEventSystemTime
     {
-        public static DateTimeOffset UtcNowValue { get; set; }
-
-        public DateTimeOffset UtcNow => UtcNowValue;
+        public DateTimeOffset UtcNow => FixedNow;
     }
 }
-
-
